@@ -257,6 +257,7 @@ section { padding: 100px 0; }
 /* ===== FOOTER ===== */
 .footer { padding: 32px 0; border-top: 1px solid var(--card-border); text-align: center; }
 .footer p { font-size: 0.8rem; color: var(--muted); }
+.site-stats { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
 .footer-social { display: flex; justify-content: center; gap: 20px; margin-bottom: 16px; }
 .footer-social a { color: var(--muted); transition: color 0.2s; display: flex; align-items: center; justify-content: center; }
 .footer-social a:hover { color: var(--accent); }
@@ -1159,7 +1160,8 @@ section.section-visible::after { width: 200px; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
       </a>
     </div>
-    <p>&copy; 2026 Aniket Ghonge. Built with purpose. Last updated: November 26, 2026.</p>
+    <p>&copy; 2026 Aniket Ghonge. Built with purpose. Last updated: November 30, 2026.</p>
+    <p class="site-stats" id="siteStats" aria-live="polite"></p>
   </div>
 </footer>
 
@@ -1443,6 +1445,79 @@ function copyBibtex(btn, key) {
     }, 2000);
   });
 }
+// Site usage tracking (best-effort: a tracking failure must never break
+// the page). Page views and clicks are counted server-side in Upstash
+// Redis via /api/track and totals are shown in the footer from /api/stats.
+(function() {
+  function track(event, label) {
+    try {
+      var payload = JSON.stringify({ event: event, label: label || '' });
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/track', blob)) return;
+      }
+      fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true
+      }).catch(function() {});
+    } catch (e) { /* tracking must never throw */ }
+  }
+
+  // One page view per load.
+  track('view');
+
+  // Clicks: label from data-track, else the element's visible text,
+  // else its href, else its tag name. Delegated so it covers every
+  // link and button on the page, including ones added later.
+  document.addEventListener('click', function(e) {
+    try {
+      var el = e.target && e.target.closest
+        ? e.target.closest('a, button, [data-track]')
+        : null;
+      if (!el) return;
+      var label = el.getAttribute('data-track')
+        || (el.textContent || '').replace(/\s+/g, ' ').trim()
+        || el.getAttribute('href')
+        || el.tagName;
+      track('click', String(label).slice(0, 80));
+    } catch (err) { /* tracking must never throw */ }
+  }, { passive: true });
+
+  // Footer totals: "X page views · Y clicks". Hidden on any failure.
+  function loadStats() {
+    var el = document.getElementById('siteStats');
+    if (!el) return;
+    var controller = null;
+    var timeoutId = null;
+    try {
+      controller = new AbortController();
+      timeoutId = setTimeout(function() { controller.abort(); }, 3000);
+    } catch (e) { /* AbortController unavailable; fetch anyway */ }
+    var opts = {};
+    if (controller) opts.signal = controller.signal;
+    fetch('/api/stats', opts).then(function(res) {
+      if (!res.ok) throw new Error('stats ' + res.status);
+      return res.json();
+    }).then(function(data) {
+      if (!data || data.ok === false) throw new Error('stats not ok');
+      var views = Number(data.views) || 0;
+      var clicks = Number(data.clicks) || 0;
+      el.textContent = views.toLocaleString() + ' page views \u00b7 ' +
+        clicks.toLocaleString() + ' clicks';
+    }).catch(function() {
+      el.textContent = '';
+    }).finally(function() {
+      if (timeoutId) clearTimeout(timeoutId);
+    });
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    loadStats();
+  } else {
+    document.addEventListener('DOMContentLoaded', loadStats);
+  }
+})();
 </script>
 </body>
 </html>
