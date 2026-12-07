@@ -164,6 +164,8 @@ section { padding: 100px 0; }
 .featured-shot-caption { display: block; padding: 8px 12px; font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--card); border-top: 1px solid var(--card-border); }
 .featured-link { display: inline-block; margin-top: 14px; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
 .featured-link:hover { text-decoration: underline; }
+.system-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.system-links .featured-link { margin-top: 14px; }
 
 /* ===== IMPACT CARDS ===== */
 .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
@@ -542,7 +544,7 @@ section.section-visible::after { width: 200px; }
   <div class="container">
     <div class="section-header fade-up">
       <h2>AI Systems Portfolio</h2>
-      <p>5 production-grade AI systems designed, built, and deployed using AI-assisted development.</p>
+      <p>6 production-grade AI systems designed, built, and deployed using AI-assisted development.</p>
     </div>
     <div class="systems-grid">
       <div class="system-card fade-up stagger-1">
@@ -590,6 +592,18 @@ section.section-visible::after { width: 200px; }
             <span class="system-built">Claude (Anthropic)</span>
           </div>
           <a href="https://slotting-app-cyan.vercel.app" target="_blank" rel="noopener" class="featured-link">Open the live app &#8599;</a>
+        </div>
+      </div>
+      <div class="system-card fade-up stagger-6">
+        <div class="system-name"><span>Entity Prioritization Dashboard</span> — Decision Support</div>
+        <p class="system-desc">Interactive artifact for the P1 paper (SSRN 7559098): two-stage multi-criteria entity prioritization across 8 industry modes — synthetic plus 7 real-data public datasets — with Monte Carlo validation and an Outcomes tab comparing framework vs volume-only prioritization.</p>
+        <div class="system-meta">
+          <span class="system-metric">8 industry modes · 12 tabs · Monte Carlo + Outcomes</span>
+          <span class="system-built">Python / Streamlit · Open source</span>
+        </div>
+        <div class="system-links">
+          <a href="https://fqs34shmhqkm96psfebgdm.streamlit.app/" target="_blank" rel="noopener" class="featured-link">Open the live app &#8599;</a>
+          <a href="https://github.com/ghongeaniket24-byte/entity-priorotization-application" target="_blank" rel="noopener" class="featured-link">Source code &#8599;</a>
         </div>
       </div>
     </div>

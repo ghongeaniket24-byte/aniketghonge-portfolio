@@ -32,7 +32,7 @@
     "total": "100+ reviews",
     "ieee": "18 reviews \u2014 SAC Awards 10 (certificate secured Dec 1, 2026) + conference paper reviews 8 (IILM 2026 x4, NEXOTECH 2026 x3, AIEI 2027 x1). IILM 2026 verified as an IEEE Cluster 2026 workshop Nov 26, 2026 (IEEE CPS copyright, IEEE format, clustercomp.org registration). Springer AI and Ethics x1 is Springer, not IEEE."
   },
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-07",
   "leadership": {
     "aceai_aaia": "Board Liaison ACEAI / AAIA \u2014 unanimous board approval (verified: appointment email Jul 6, 2026, Drive C2.3.1\u2013C2.3.5; do not change without new evidence)",
     "pmi": "Director of Mentorship Programs, PMI Orange County (confirmed on PMI org chart)"
@@ -81,6 +81,16 @@
       "ssrn": null,
       "status": "INFORMS Transactions on Education \u2014 in preparation (not a 2026 Case Competition finalist)",
       "title": "The Golden Zone: Optimizing Warehouse Slotting Under Competing Objectives"
+    }
+  ],
+  "projects": [
+    {
+      "id": "entity-prioritization-dashboard",
+      "title": "Entity Prioritization — Decision Support Dashboard",
+      "description": "Interactive artifact for the P1 paper (SSRN 7559098): two-stage multi-criteria entity prioritization across 8 industry modes (synthetic plus 7 real-data public datasets), with Monte Carlo validation and an Outcomes tab comparing framework vs volume-only prioritization.",
+      "demo": "https://fqs34shmhqkm96psfebgdm.streamlit.app/",
+      "repo": "https://github.com/ghongeaniket24-byte/entity-priorotization-application",
+      "status": "Live, open source (Python/Streamlit), built Dec 2026"
     }
   ],
   "roles": [
