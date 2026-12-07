@@ -85,12 +85,23 @@
   ],
   "projects": [
     {
+      "id": "slotting-optimizer",
+      "title": "Slotting Optimizer \u2014 Warehouse Optimization",
+      "description": "6-objective warehouse slotting optimization validated on 7 real-world datasets. Compare generic putaway against demand-driven slotting and see the travel-cost reduction for your operation size.",
+      "demo": "https://slotting-app-cyan.vercel.app",
+      "embed": "https://slotting-app-cyan.vercel.app",
+      "embed_preview": "slotting-app-preview.jpg",
+      "status": "Live (Vercel), embedded in-page with click-to-load demo"
+    },
+    {
       "id": "entity-prioritization-dashboard",
       "title": "Entity Prioritization — Decision Support Dashboard",
       "description": "Interactive artifact for the P1 paper (SSRN 7559098): two-stage multi-criteria entity prioritization across 8 industry modes (synthetic plus 7 real-data public datasets), with Monte Carlo validation and an Outcomes tab comparing framework vs volume-only prioritization.",
       "demo": "https://fqs34shmhqkm96psfebgdm.streamlit.app/",
+      "embed": "https://fqs34shmhqkm96psfebgdm.streamlit.app/?embed=true",
+      "embed_preview": "entity-dashboard-preview.svg",
       "repo": "https://github.com/ghongeaniket24-byte/entity-priorotization-application",
-      "status": "Live, open source (Python/Streamlit), built Dec 2026"
+      "status": "Live, open source (Python/Streamlit), built Dec 2026, embedded in-page with click-to-load demo"
     }
   ],
   "roles": [
@@ -147,6 +158,7 @@
   ],
   "visuals": {
     "slotting_preview": "slotting-app-preview.jpg (1200x700 screenshot of the live Slotting Optimizer app, captured Nov 26 2026; featured card in AI Systems)",
+    "entity_dashboard_preview": "entity-dashboard-preview.svg (SVG preview generated from verified live-app values, Dec 7 2026: 1,500 entities, top E-0027 Tier 1 0.964; only verified values shown)",
     "upgrades_nov26": "Hero gradient on 4 billion + glow + keyword ticker; featured Slotting Optimizer card; pub-card accent border; speaking section tint; closing CTA banner. Theme toggle + animated stat counters already existed (not added).",
     "needs_from_aniket": "Publishable screenshots of SONAR/SPARK/SIGNAL dashboards + speaking photos (DELIVER/CMU/INFORMS) for more real visuals."
   },

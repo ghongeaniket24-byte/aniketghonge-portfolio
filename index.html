@@ -167,6 +167,29 @@ section { padding: 100px 0; }
 .system-links { display: flex; gap: 18px; flex-wrap: wrap; }
 .system-links .featured-link { margin-top: 14px; }
 
+/* Click-to-load live demo embeds (iframe loads only on click) */
+.demo-embed { border-radius: 8px; overflow: hidden; border: 1px solid var(--card-border); }
+.demo-facade { display: block; width: 100%; padding: 0; text-align: left; position: relative; }
+.demo-facade img { width: 100%; height: 560px; object-fit: cover; object-position: top; display: block; transition: transform 0.4s ease; }
+.system-card.featured:hover .demo-facade img { transform: scale(1.02); }
+.demo-facade-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 24px; border-radius: 9999px; background: var(--accent); color: #fff; font-size: 0.9rem; font-weight: 700; box-shadow: 0 8px 30px rgba(0,0,0,0.45); white-space: nowrap; }
+.demo-facade:hover .demo-facade-btn { opacity: 0.9; }
+.demo-embed iframe { width: 100%; height: 560px; border: 0; display: block; background: var(--card); }
+.demo-note { display: block; padding: 8px 12px; font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--card); border-top: 1px solid var(--card-border); }
+
+/* Contact form */
+.contact-form { max-width: 800px; margin: 48px auto 0; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 28px; text-align: left; }
+.contact-form h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.contact-form-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+.contact-form label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 16px; }
+.contact-form label .optional { font-weight: 400; color: var(--muted); }
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg); color: var(--fg); font-family: inherit; font-size: 0.9rem; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.contact-form textarea { resize: vertical; min-height: 120px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hp-field { display: none !important; }
+.form-sent { margin-top: 16px; padding: 12px 16px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; font-size: 0.88rem; }
+
 /* ===== IMPACT CARDS ===== */
 .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
 .impact-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 28px; transition: border-color 0.2s, transform 0.2s; }
@@ -410,6 +433,7 @@ section.section-visible::after { width: 200px; }
   .impact-grid { grid-template-columns: 1fr; }
   .systems-grid { grid-template-columns: 1fr; }
   .system-card.featured { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+  .demo-facade img, .demo-embed iframe { height: 460px; }
   .pub-card { flex-direction: column; align-items: flex-start; }
   .speaking-card { flex-direction: column; align-items: flex-start; }
   .contact-grid { grid-template-columns: repeat(2, 1fr); }
@@ -418,6 +442,7 @@ section.section-visible::after { width: 200px; }
   section { padding: 60px 0; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
   .judging-grid { grid-template-columns: 1fr; }
   .leadership-grid { grid-template-columns: 1fr; }
 }
@@ -580,10 +605,13 @@ section.section-visible::after { width: 200px; }
         </div>
       </div>
       <div class="system-card featured fade-up stagger-5">
-        <a href="https://slotting-app-cyan.vercel.app" target="_blank" rel="noopener" class="featured-shot" aria-label="Open the live Slotting Optimizer app">
-          <img src="slotting-app-preview.jpg" alt="Slotting Optimizer app — warehouse slotting simulator with operation-size tiers" loading="lazy">
-          <span class="featured-shot-caption">Live app — click to try it &#8599;</span>
-        </a>
+        <div class="demo-embed">
+          <button type="button" class="demo-facade" data-embed-src="https://slotting-app-cyan.vercel.app" data-embed-title="Slotting Optimizer — live demo" aria-label="Load the live Slotting Optimizer demo in this page">
+            <img src="slotting-app-preview.jpg" alt="Slotting Optimizer app — warehouse slotting simulator with operation-size tiers" loading="lazy">
+            <span class="demo-facade-btn">&#9654; Load live demo</span>
+          </button>
+          <span class="demo-note">Live app — click to try it in this page · loads on click so the page stays fast</span>
+        </div>
         <div class="featured-body">
           <div class="system-name"><span>Slotting Optimizer</span> — Warehouse Optimization</div>
           <p class="system-desc">6-objective warehouse slotting optimization validated on 7 real-world datasets. Compare generic putaway against demand-driven slotting and see the travel-cost reduction for your operation size.</p>
@@ -594,16 +622,25 @@ section.section-visible::after { width: 200px; }
           <a href="https://slotting-app-cyan.vercel.app" target="_blank" rel="noopener" class="featured-link">Open the live app &#8599;</a>
         </div>
       </div>
-      <div class="system-card fade-up stagger-6">
-        <div class="system-name"><span>Entity Prioritization Dashboard</span> — Decision Support</div>
-        <p class="system-desc">Interactive artifact for the P1 paper (SSRN 7559098): two-stage multi-criteria entity prioritization across 8 industry modes — synthetic plus 7 real-data public datasets — with Monte Carlo validation and an Outcomes tab comparing framework vs volume-only prioritization.</p>
-        <div class="system-meta">
-          <span class="system-metric">8 industry modes · 12 tabs · Monte Carlo + Outcomes</span>
-          <span class="system-built">Python / Streamlit · Open source</span>
+      <div class="system-card featured fade-up stagger-6">
+        <div class="demo-embed">
+          <button type="button" class="demo-facade" data-embed-src="https://fqs34shmhqkm96psfebgdm.streamlit.app/?embed=true" data-embed-title="Entity Prioritization Dashboard — live demo" aria-label="Load the live Entity Prioritization Dashboard demo in this page">
+            <img src="entity-dashboard-preview.svg" alt="Entity Prioritization Dashboard — ranking table preview" loading="lazy">
+            <span class="demo-facade-btn">&#9654; Load live demo</span>
+          </button>
+          <span class="demo-note">Live app — click to try it in this page · loads on click so the page stays fast</span>
         </div>
-        <div class="system-links">
-          <a href="https://fqs34shmhqkm96psfebgdm.streamlit.app/" target="_blank" rel="noopener" class="featured-link">Open the live app &#8599;</a>
-          <a href="https://github.com/ghongeaniket24-byte/entity-priorotization-application" target="_blank" rel="noopener" class="featured-link">Source code &#8599;</a>
+        <div class="featured-body">
+          <div class="system-name"><span>Entity Prioritization Dashboard</span> — Decision Support</div>
+          <p class="system-desc">Interactive artifact for the P1 paper (SSRN 7559098): two-stage multi-criteria entity prioritization across 8 industry modes — synthetic plus 7 real-data public datasets — with Monte Carlo validation and an Outcomes tab comparing framework vs volume-only prioritization.</p>
+          <div class="system-meta">
+            <span class="system-metric">8 industry modes · 12 tabs · Monte Carlo + Outcomes</span>
+            <span class="system-built">Python / Streamlit · Open source</span>
+          </div>
+          <div class="system-links">
+            <a href="https://fqs34shmhqkm96psfebgdm.streamlit.app/" target="_blank" rel="noopener" class="featured-link">Open the live app &#8599;</a>
+            <a href="https://github.com/ghongeaniket24-byte/entity-priorotization-application" target="_blank" rel="noopener" class="featured-link">Source code &#8599;</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1150,6 +1187,31 @@ section.section-visible::after { width: 200px; }
         <div class="contact-value">0009-0003-3113-0721</div>
       </a>
     </div>
+    <form class="contact-form fade-up" action="https://formsubmit.co/ghongeaniket24@gmail.com" method="POST">
+      <h3>Send a message</h3>
+      <p class="contact-form-sub">Prefer writing to booking a call? Send a message — it goes straight to my inbox.</p>
+      <input type="hidden" name="_subject" value="New message from aniketghonge.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://aniketghonge.com/?sent=1#contact">
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-row">
+        <label>Your name
+          <input type="text" name="name" required autocomplete="name" placeholder="Jane Doe">
+        </label>
+        <label>Your email
+          <input type="email" name="email" required autocomplete="email" placeholder="jane@company.com">
+        </label>
+      </div>
+      <label>Subject <span class="optional">(optional)</span>
+        <input type="text" name="subject" placeholder="Speaking invitation, collaboration, …">
+      </label>
+      <label>Message
+        <textarea name="message" rows="5" required placeholder="Hi Aniket, …"></textarea>
+      </label>
+      <button type="submit" class="cta-primary">Send message</button>
+      <p class="form-sent" id="formSent" hidden>Thanks — your message was sent. I&rsquo;ll get back to you soon.</p>
+    </form>
   </div>
 </section>
 
@@ -1530,6 +1592,27 @@ function copyBibtex(btn, key) {
     loadStats();
   } else {
     document.addEventListener('DOMContentLoaded', loadStats);
+  }
+})();
+
+// Click-to-load live demo embeds (iframes load only on click, so the page stays fast)
+document.querySelectorAll('.demo-facade').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var frame = document.createElement('iframe');
+    frame.src = btn.getAttribute('data-embed-src');
+    frame.title = btn.getAttribute('data-embed-title') || 'Live demo';
+    frame.loading = 'lazy';
+    frame.setAttribute('allow', 'clipboard-write; fullscreen');
+    btn.replaceWith(frame);
+  });
+});
+
+// Contact form: show the sent confirmation after FormSubmit redirects back
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('sent') === '1') {
+    var note = document.getElementById('formSent');
+    if (note) note.hidden = false;
   }
 })();
 </script>
