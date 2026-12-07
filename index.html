@@ -190,6 +190,13 @@ section { padding: 100px 0; }
 .hp-field { display: none !important; }
 .form-sent { margin-top: 16px; padding: 12px 16px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; font-size: 0.88rem; }
 
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.testimonial-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 28px; transition: border-color 0.2s, transform 0.2s; }
+.testimonial-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.testimonial-quote { font-size: 1.02rem; line-height: 1.65; font-style: italic; margin-bottom: 16px; }
+.testimonial-by { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+
 /* ===== IMPACT CARDS ===== */
 .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
 .impact-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 28px; transition: border-color 0.2s, transform 0.2s; }
@@ -691,6 +698,34 @@ section.section-visible::after { width: 200px; }
           <span class="system-metric">Eliminated ad-hoc estimation</span>
           <span class="system-built">Amazon internal</span>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header fade-up">
+      <h2>Testimonials</h2>
+      <p>What leaders said when SONAR launched.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up stagger-1">
+        <p class="testimonial-quote">&ldquo;Wow, this one is a winner! 3250 hours saved. 40% lower forecast error. Huge reduction in build time. Really nice work!&rdquo;</p>
+        <div class="testimonial-by">VP, ASCS Product and Software Development</div>
+      </div>
+      <div class="testimonial-card fade-up stagger-2">
+        <p class="testimonial-quote">&ldquo;Huge step forward! This kind of automation is critical to help us scale launches. Thank you to the team!&rdquo;</p>
+        <div class="testimonial-by">Director</div>
+      </div>
+      <div class="testimonial-card fade-up stagger-3">
+        <p class="testimonial-quote">&ldquo;Great launch to add velocity and accuracy to our onboarding processes. Nice work team!&rdquo;</p>
+        <div class="testimonial-by">Director</div>
+      </div>
+      <div class="testimonial-card fade-up stagger-4">
+        <p class="testimonial-quote">&ldquo;Adding my thanks — major win!&rdquo;</p>
+        <div class="testimonial-by">VP</div>
       </div>
     </div>
   </div>
