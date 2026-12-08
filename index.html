@@ -190,6 +190,22 @@ section { padding: 100px 0; }
 .hp-field { display: none !important; }
 .form-sent { margin-top: 16px; padding: 12px 16px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; font-size: 0.88rem; }
 
+/* ===== PAPER SEARCH ===== */
+.paper-search { max-width: 560px; margin: 0 auto 28px; }
+.paper-search input { display: block; width: 100%; padding: 12px 16px; border-radius: 9999px; border: 1px solid var(--card-border); background: var(--card); color: var(--fg); font-family: inherit; font-size: 0.92rem; }
+.paper-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pub-no-results { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 8px 0 28px; }
+
+/* ===== OPEN SOURCE WIDGET ===== */
+.gh-widget { max-width: 800px; margin: 0 auto; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 28px; text-align: left; }
+.gh-total { font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+.gh-repo-list { list-style: none; padding: 0; margin: 0 0 8px; }
+.gh-repo-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--card-border); font-size: 0.9rem; }
+.gh-repo-list li:last-child { border-bottom: none; }
+.gh-repo-list a { font-weight: 600; color: var(--fg); text-decoration: none; }
+.gh-repo-list a:hover { color: var(--accent); }
+.gh-stars { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+
 /* ===== TESTIMONIALS ===== */
 .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .testimonial-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 28px; transition: border-color 0.2s, transform 0.2s; }
@@ -482,7 +498,7 @@ section.section-visible::after { width: 200px; }
       <a href="#contact" class="nav-tab" data-tab="contact">Contact</a>
     </div>
     <div class="nav-right">
-      <a href="Aniket_Ghonge_Resume_7_27_26.pdf" target="_blank" class="btn-resume">Resume ↓</a>
+      <a href="Aniket_Ghonge_Resume.pdf" target="_blank" class="btn-resume">Resume ↓</a>
       <button class="theme-toggle" aria-label="Toggle theme" onclick="toggleTheme()">
         <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -703,6 +719,63 @@ section.section-visible::after { width: 200px; }
   </div>
 </section>
 
+<section id="case-studies">
+  <div class="container">
+    <div class="section-header fade-up">
+      <h2>Case Studies</h2>
+      <p>Three systems, told end to end: the problem, the approach, and the outcome.</p>
+    </div>
+    <div class="impact-grid">
+
+      <!-- 1. SONAR -->
+      <div class="impact-card fade-up stagger-1">
+        <div class="impact-org">Amazon SWA · Shipper Onboarding Analytics &amp; Reporting</div>
+        <h3>SONAR: turning shipper onboarding forecasts from a 20-hour build into a 2-hour one</h3>
+        <p class="impact-desc"><strong>The problem.</strong> Every shipper onboarding forecast was built by hand. Analysts worked ticket by ticket through Asana launch tickets and page by page through Salesforce lookups, assembling ramp plans, operating days, container mix, and routing references into a forecast. A single weekly forecast build took about 20 hours, and the quarterly and annual operating-plan finals took about 40 hours each. The work was slow, repetitive, and fragile: a shipper that was active in Asana but excluded from the master input sheet, or entered twice, could slip into the plan unnoticed, and producing a quarterly or annual onboarding forecast by hand was barely feasible at all.</p>
+        <p class="impact-desc"><strong>The approach.</strong> SONAR — Shipper Onboarding Analytics &amp; Reporting — was built and owned by Aniket Ghonge, with Zeinab Yassin as business sponsor, and shaped by constant feedback from the operations, S&amp;OP, onboarding-programs, and Commercial teams who use it. It runs the full onboarding pipeline in one place: Asana ingestion that reads ramp plans, operating days, container mix, and routing references straight from ticket free text; a reconciliation engine that checks Asana against the governed master sheet and flags conflicts; a probability-weighted forecast per shipper and node across 14-week, 52-week, or custom horizons; a capacity decision engine that recommends approve, delay, or hold against node headroom, with reasons; and a launch approval board tracking capacity and pickup-window sign-off for every ticket. Every change is logged by user and time, and the system is fully serverless, with no servers or BI licences to maintain.</p>
+        <p class="impact-desc"><strong>The outcome.</strong> The weekly forecast build dropped from about 20 hours to about 2 hours, and quarterly and annual finals dropped from about 40 hours to about 2 hours — removing roughly 3,250 hours of manual work a year, about 1.5 full-time equivalents. Forecast error fell 40% lower, and automated reconciliation now catches excluded-but-active shippers and duplicate entries before they reach the plan. Quarterly and annual onboarding forecasts are now produced routinely, with a pre-submission review every cycle, and more than 800 Asana tickets are read in minutes instead of one at a time. At launch, leaders called it a major win and a huge step forward for scaling launches.</p>
+        <div class="impact-metrics">
+          <span class="metric-pill">20 hrs &rarr; 2 hrs per forecast build</span>
+          <span class="metric-pill">~3,250 hrs/year saved</span>
+          <span class="metric-pill">40% lower forecast error</span>
+          <span class="metric-pill">1,218 shippers</span>
+        </div>
+      </div>
+
+      <!-- 2. SIGNAL -->
+      <div class="impact-card fade-up stagger-2">
+        <div class="impact-org">Amazon SWA · Production Forecasting</div>
+        <h3>SIGNAL: a 21-model forecasting registry for shipper volume</h3>
+        <p class="impact-desc"><strong>The problem.</strong> Shipper onboarding decisions depend on knowing how much volume each shipper will bring, and when — but a single forecasting method cannot fit every shipper. Some shippers follow a stable historical trend, others behave in ways only a machine-learning model can capture, and still others need a blend of methods. Relying on one model, or on manual judgment, leaves planners choosing between a forecast that is simple and a forecast that is accurate, with no systematic way to compare approaches or to keep the forecast fresh as new data arrives.</p>
+        <p class="impact-desc"><strong>The approach.</strong> SIGNAL — Shipper Inbound Generated Analytical Launch Forecasting — is a production multi-model forecasting system built and owned by Aniket Ghonge. It holds a registry of 21 models spanning three families: statistical curve-fitting with historical trend-based adjustments, machine-learning models, and ensemble methods that combine them. Twelve of the 21 models are active, covering 713 shippers on a 98-day horizon. Automation runs the forecasting workflow end to end — data ingestion, model execution, and delivery of the forecasts — so the registry is not a catalogue of models but a working system that produces forecasts on a regular cadence. SONAR is the deployment layer: it takes SIGNAL's forecasts and puts them into the hands of the people who run onboarding, turning model output into the forecast, the launch go/no-go, and the capacity and pickup-window decisions for each node.</p>
+        <p class="impact-desc"><strong>The outcome.</strong> SIGNAL gives planners a forecast grounded in a deliberate comparison of methods rather than a single default: statistical models where trend-based adjustments are enough, machine-learning models where patterns are more complex, and ensembles where combining methods is stronger than any one alone. Because the registry is explicit, each shipper's forecast can be traced to the model family that produced it, and the system can keep learning which approaches work best as conditions change. The pairing with SONAR completes the story — SIGNAL generates the forecasts, SONAR operationalizes them — so the work of forecasting and the work of onboarding run as one pipeline, from model to decision, with human review built in at the decision points.</p>
+        <div class="impact-metrics">
+          <span class="metric-pill">21-model registry</span>
+          <span class="metric-pill">12 models active</span>
+          <span class="metric-pill">713 shippers</span>
+          <span class="metric-pill">98-day horizon</span>
+        </div>
+      </div>
+
+      <!-- 3. Slotting Optimizer -->
+      <div class="impact-card fade-up stagger-3">
+        <div class="impact-org">Research Prototype · Warehouse Slotting</div>
+        <h3>Slotting Optimizer: explainable, multi-objective warehouse slotting in the browser</h3>
+        <p class="impact-desc"><strong>The problem.</strong> Where each product sits in a warehouse decides how far pickers walk, how much labor a shift costs, and how fast orders move — yet the slotting modules bundled into commercial warehouse management systems are often opaque black boxes, and small and mid-sized operators frequently have no slotting optimization at all. A planner who cannot see why a slot was chosen cannot defend the choice, test an alternative, or explain the trade-off to the team that has to live with it. What is missing is a tool that is transparent about its reasoning, honest about its trade-offs, and light enough to run in a browser.</p>
+        <p class="impact-desc"><strong>The approach.</strong> The Slotting Optimizer is a lightweight, browser-based tool that extends a classical velocity-based assignment heuristic — fast-moving (ABC velocity) items placed in the golden zone, closest to the picker — into a configurable multi-objective greedy optimizer. It balances six objectives at once: travel distance, labor time, congestion, replenishment effort, space utilization, and slot stability, subject to hard operational constraints such as weight capacity and category-based zoning. Planners can compare four weighting presets side by side on the same input — distance-only, balanced, labor-focused, and stability-focused — and test what-if scenarios such as demand growth and zone dedication before committing to a physical re-slotting effort. Results are reported as an explainable trade-off narrative: the SKUs requiring relocation, the one-time labor hours to execute the move, and the expected payback period, computed from disclosed, user-adjustable assumptions — rather than a single opaque score.</p>
+        <p class="impact-desc"><strong>The outcome.</strong> The framework is a research prototype, validated on public datasets — not a deployed operational system, and it uses no proprietary company data. The warehouse it shows is a realistic simulation, built to behave like a real operation so planners can explore slotting decisions safely. It is the subject of Aniket's P7 paper, "A Browser-Based, Explainable Multi-Objective Framework for Warehouse Slotting Optimization," and anyone can try the reasoning for themselves: the live app runs in the browser, so a planner can load a scenario, switch presets, and watch the trade-offs change — including the genuine tension the validation surfaced, where clustering co-purchased SKUs together can raise congestion even as it cuts travel.</p>
+        <div class="impact-metrics">
+          <span class="metric-pill">6 objectives</span>
+          <span class="metric-pill">4 weighting presets</span>
+          <span class="metric-pill">Realistic simulation — not real company data</span>
+        </div>
+        <a href="https://slotting-app-cyan.vercel.app" target="_blank" rel="noopener" class="featured-link">Open the live app &#8599;</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ===== TESTIMONIALS ===== -->
 <section id="testimonials">
   <div class="container">
@@ -779,7 +852,11 @@ section.section-visible::after { width: 200px; }
       <h2>Research &amp; Publications</h2>
       <p>7 papers · 6 SSRN working papers · 1 presented at IEEE iGET 2026</p>
     </div>
-    <div class="publications-grid">
+    <div class="paper-search fade-up">
+      <input type="search" id="paperSearch" placeholder="Filter papers by title or keyword…" aria-label="Filter papers by title or keyword">
+    </div>
+    <p class="pub-no-results" id="pubNoResults" hidden>No papers match that filter.</p>
+    <div class="publications-grid" id="pubGrid">
       <div class="pub-card fade-up stagger-1">
         <div>
           <h4>A Two-stage Multi-criteria Decision Framework for Entity Prioritization in Capacity-constrained Networks</h4>
@@ -843,6 +920,50 @@ section.section-visible::after { width: 200px; }
         <span class="pub-status">In preparation</span>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="research-notes">
+  <div class="container">
+    <div class="section-header fade-up">
+      <h2>Research Notes</h2>
+      <p>Plain-language notes on current research — methods, findings, and limits, stated honestly.</p>
+    </div>
+    <div class="publications-grid">
+      <div class="pub-card fade-up stagger-1">
+        <div>
+          <h4>Who Gets Served First When Capacity Runs Out?</h4>
+          <p>December 2026 · SSRN Working Paper 7559098 · ~2 min read</p>
+          <p>A two-stage way to rank logistics entities — strategic tiers first, weighted scoring second — tested so far only on synthetic data.</p>
+          <p>When demand peaks and capacity runs short, someone must decide which shippers get served first. Most networks still decide ad hoc — an escalation, a manager's judgement, or one rule like "highest revenue first." That is inconsistent, ignores every dimension except the one being optimised, and cannot scale to thousands of entities. This paper proposes a more systematic answer — and states plainly how far the evidence goes.</p>
+          <p>Stage 1 sorts entities into six strategic tiers, mainly by average daily volume. Tier 1: strategic large accounts. Tier 2: high-volume established brands. Tier 3: medium-volume growth-stage brands. Tier 4: low-volume small brands, kept for network density. Tier 5: minimal-volume accounts at baseline service. Tier 6: aggregated or intermediary accounts, such as consolidators, with highly variable shipment profiles. A Tier 6 entity whose volume passes the Tier 1 threshold can move up — volume can override type, but type alone never promotes an entity above the volume tiers.</p>
+          <p>Stage 2 scores entities within their tiers on five weighted criteria: cost effectiveness (margin per unit); outbound transportation capacity (yard and dock efficiency); facility handling capacity (sorting-facility efficiency); operational compliance (relationship quality); and delivery performance (on-time share). Cost effectiveness weighs most, the two capacity criteria next, compliance and delivery last. Ranking is tier-first — no entity outranks a higher-tier entity, whatever its score. Within a tier, the weighted score decides; committed volume breaks ties.</p>
+          <p>Separating strategy from operations is the point: the tier settles which entities matter most; performance only differentiates within it. Perturbing the weights 1,000 times in a Monte Carlo simulation, no entity ever crossed a tier boundary — guaranteed by construction — and within-tier movement averaged about 10% of tier size. The top Tier 1 entity stayed in the top three in 99.4% of runs and at rank 1 in 78.1% in the main run, though replicate datasets averaged 90% and 60%, so those headline figures are not typical.</p>
+          <p>One caveat, in bold: <strong>the core evaluation is synthetic-data only</strong> — 1,500 synthetic entity-location records modelled on a large e-commerce parcel network — and operational compliance was not populated, so testing covered four of five criteria. The paper also runs the procedure on seven public real datasets as an applicability demonstration, but they were not collected to test this framework, there is no ground-truth ranking, and no time or cost saved was measured. Whether it improves throughput, cost, or retention in a real network is untested. Treat it as decision support with human oversight, not an autopilot.</p>
+          <a class="cite-btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7559098" target="_blank" rel="noopener">Read the paper on SSRN ↗</a>
+        </div>
+        <span class="pub-status">Research Notes</span>
+      </div>
+    </div>
+
+    <form class="contact-form fade-up" action="https://api.web3forms.com/submit" method="POST">
+      <h3>Get new Research Notes by email</h3>
+      <p class="contact-form-sub">One short email when a new note is published. No spam, unsubscribe anytime.</p>
+      <input type="hidden" name="access_key" value="fe126416-9a6f-419c-b96d-e32c74d21525">
+      <input type="hidden" name="subject" value="Newsletter signup — aniketghonge.com">
+      <input type="hidden" name="redirect" value="https://aniketghonge.com/?subscribed=1#research-notes">
+      <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-row">
+        <label>Your email
+          <input type="email" name="email" required autocomplete="email" placeholder="jane@company.com">
+        </label>
+        <label>Your name <span class="optional">(optional)</span>
+          <input type="text" name="name" autocomplete="name" placeholder="Jane Doe">
+        </label>
+      </div>
+      <button type="submit" class="cta-primary">Subscribe</button>
+      <p class="form-sent" id="newsSubscribed" hidden>Thanks — you’re subscribed. New Research Notes will land in your inbox.</p>
+    </form>
   </div>
 </section>
 
@@ -1170,6 +1291,23 @@ section.section-visible::after { width: 200px; }
 </section>
 
 <!-- ===== CONTACT ===== -->
+<section id="open-source">
+  <div class="container">
+    <div class="section-header fade-up">
+      <h2>Open Source</h2>
+      <p>Public projects on GitHub — fetched live, so the repositories and stars below are current.</p>
+    </div>
+    <div class="gh-widget fade-up">
+      <p id="ghFallback">View all public repositories on <a href="https://github.com/ghongeaniket24-byte?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a></p>
+      <div id="ghRepoList" hidden>
+        <p class="gh-total" id="ghTotal"></p>
+        <ul class="gh-repo-list" id="ghRepos"></ul>
+        <p><a href="https://github.com/ghongeaniket24-byte?tab=repositories" target="_blank" rel="noopener" class="featured-link">View all on GitHub ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="container">
     <div class="section-header fade-up">
@@ -1270,7 +1408,7 @@ section.section-visible::after { width: 200px; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
       </a>
     </div>
-    <p>&copy; 2026 Aniket Ghonge. Built with purpose. Last updated: November 30, 2026.</p>
+    <p>&copy; 2026 Aniket Ghonge. Built with purpose. Last updated: December 7, 2026.</p>
     <p class="site-stats" id="siteStats" aria-live="polite"></p>
   </div>
 </footer>
@@ -1614,7 +1752,7 @@ function copyBibtex(btn, key) {
       if (!data || data.ok === false) throw new Error('stats not ok');
       var views = Number(data.views) || 0;
       var clicks = Number(data.clicks) || 0;
-      el.textContent = views.toLocaleString() + ' page views \u00b7 ' +
+      el.textContent = views.toLocaleString() + ' page views · ' +
         clicks.toLocaleString() + ' clicks';
     }).catch(function() {
       el.textContent = '';
@@ -1641,11 +1779,69 @@ document.querySelectorAll('.demo-facade').forEach(function(btn) {
   });
 });
 
-// Contact form: show the sent confirmation after FormSubmit redirects back
+// Contact form: show the sent confirmation after Web3Forms redirects back
 (function() {
   var params = new URLSearchParams(window.location.search);
   if (params.get('sent') === '1') {
     var note = document.getElementById('formSent');
+    if (note) note.hidden = false;
+  }
+})();
+
+// Paper search: filter the research cards live as the user types
+(function() {
+  var input = document.getElementById('paperSearch');
+  var grid = document.getElementById('pubGrid');
+  if (!input || !grid) return;
+  var cards = grid.querySelectorAll('.pub-card');
+  var noResults = document.getElementById('pubNoResults');
+  input.addEventListener('input', function() {
+    var q = input.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card) {
+      var show = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    if (noResults) noResults.hidden = visible !== 0;
+  });
+})();
+
+// Open Source widget: fetch public repos live from GitHub; the static fallback stays if the API is unreachable
+(function() {
+  var list = document.getElementById('ghRepoList');
+  var fallback = document.getElementById('ghFallback');
+  if (!list) return;
+  fetch('https://api.github.com/users/ghongeaniket24-byte/repos?per_page=100&sort=updated')
+    .then(function(r) { if (!r.ok) throw new Error('GitHub API ' + r.status); return r.json(); })
+    .then(function(repos) {
+      repos = repos.filter(function(r) { return !r.fork; });
+      repos.sort(function(a, b) { return b.stargazers_count - a.stargazers_count; });
+      var total = repos.reduce(function(s, r) { return s + r.stargazers_count; }, 0);
+      var totalEl = document.getElementById('ghTotal');
+      if (totalEl) totalEl.textContent = repos.length + ' public repositories · ' + total + ' stars in total';
+      var ul = document.getElementById('ghRepos');
+      repos.slice(0, 6).forEach(function(r) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = r.name;
+        var stars = document.createElement('span');
+        stars.className = 'gh-stars';
+        stars.textContent = r.stargazers_count + ' stars' + (r.description ? ' — ' + r.description : '');
+        li.appendChild(a); li.appendChild(stars); ul.appendChild(li);
+      });
+      list.hidden = false;
+      if (fallback) fallback.hidden = true;
+    })
+    .catch(function() { /* keep the static fallback visible */ });
+})();
+
+// Newsletter: show the subscribed confirmation after Web3Forms redirects back
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('subscribed') === '1') {
+    var note = document.getElementById('newsSubscribed');
     if (note) note.hidden = false;
   }
 })();
