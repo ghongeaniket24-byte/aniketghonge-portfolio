@@ -1222,14 +1222,13 @@ section.section-visible::after { width: 200px; }
         <div class="contact-value">0009-0003-3113-0721</div>
       </a>
     </div>
-    <form class="contact-form fade-up" action="https://formsubmit.co/ghongeaniket24@gmail.com" method="POST">
+    <form class="contact-form fade-up" action="https://api.web3forms.com/submit" method="POST">
       <h3>Send a message</h3>
       <p class="contact-form-sub">Prefer writing to booking a call? Send a message — it goes straight to my inbox.</p>
-      <input type="hidden" name="_subject" value="New message from aniketghonge.com">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://aniketghonge.com/?sent=1#contact">
-      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="access_key" value="fe126416-9a6f-419c-b96d-e32c74d21525">
+      <input type="hidden" name="subject" value="New message from aniketghonge.com">
+      <input type="hidden" name="redirect" value="https://aniketghonge.com/?sent=1#contact">
+      <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-row">
         <label>Your name
           <input type="text" name="name" required autocomplete="name" placeholder="Jane Doe">
@@ -1239,7 +1238,7 @@ section.section-visible::after { width: 200px; }
         </label>
       </div>
       <label>Subject <span class="optional">(optional)</span>
-        <input type="text" name="subject" placeholder="Speaking invitation, collaboration, …">
+        <input type="text" name="topic" placeholder="Speaking invitation, collaboration, …">
       </label>
       <label>Message
         <textarea name="message" rows="5" required placeholder="Hi Aniket, …"></textarea>
