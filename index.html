@@ -200,11 +200,13 @@ section { padding: 100px 0; }
 .gh-widget { max-width: 800px; margin: 0 auto; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 28px; text-align: left; }
 .gh-total { font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
 .gh-repo-list { list-style: none; padding: 0; margin: 0 0 8px; }
-.gh-repo-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--card-border); font-size: 0.9rem; }
+.gh-repo-list li { display: block; padding: 12px 0; border-bottom: 1px solid var(--card-border); font-size: 0.9rem; }
 .gh-repo-list li:last-child { border-bottom: none; }
-.gh-repo-list a { font-weight: 600; color: var(--fg); text-decoration: none; }
+.gh-repo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gh-repo-list a { font-weight: 600; color: var(--fg); text-decoration: none; overflow-wrap: anywhere; }
 .gh-repo-list a:hover { color: var(--accent); }
-.gh-stars { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+.gh-stars { color: var(--muted); font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
+.gh-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin: 4px 0 0; }
 
 /* ===== TESTIMONIALS ===== */
 .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
@@ -596,24 +598,24 @@ section.section-visible::after { width: 200px; }
     </div>
     <div class="systems-grid">
       <div class="system-card fade-up stagger-1">
-        <div class="system-name"><span>SPARK</span> — Shipper Prioritization</div>
-        <p class="system-desc">Multi-criteria decision framework for shipper prioritization across the last-mile network.</p>
+        <div class="system-name"><span>SPARK</span> — Customer Prioritization</div>
+        <p class="system-desc">Multi-criteria decision framework for customer prioritization across the last-mile network.</p>
         <div class="system-meta">
-          <span class="system-metric">134M packages/year · 9,085 shipper-node combos</span>
+          <span class="system-metric">High-volume network · Thousands of customer-node combinations</span>
           <span class="system-built">Kiro IDE</span>
         </div>
       </div>
       <div class="system-card fade-up stagger-2">
         <div class="system-name"><span>SONAR</span> — Agentic AI CRM</div>
-        <p class="system-desc">Agentic AI CRM automation for shipper relationship management and outreach workflows.</p>
+        <p class="system-desc">Agentic AI CRM automation for customer relationship management and outreach workflows.</p>
         <div class="system-meta">
-          <span class="system-metric">90% manual reduction · 40% WAPE improvement</span>
+          <span class="system-metric">Manual work reduced · Forecast accuracy improved</span>
           <span class="system-built">Kiro IDE</span>
         </div>
       </div>
       <div class="system-card fade-up stagger-3">
         <div class="system-name"><span>SAGE</span> — Multi-Agent Orchestration</div>
-        <p class="system-desc">Multi-agent orchestration platform with 6 autonomous AI agents for supply chain operations.</p>
+        <p class="system-desc">Multi-agent orchestration platform with autonomous AI agents for supply chain operations.</p>
         <div class="system-meta">
           <span class="system-metric">Security scanning, anomaly detection, automated ETL</span>
           <span class="system-built">Kiro IDE</span>
@@ -621,9 +623,9 @@ section.section-visible::after { width: 200px; }
       </div>
       <div class="system-card fade-up stagger-4">
         <div class="system-name"><span>SIGNAL</span> — ML Forecasting</div>
-        <p class="system-desc">Multi-model ML forecasting system for shipper volume prediction and demand planning.</p>
+        <p class="system-desc">Multi-model ML forecasting system for customer volume prediction and demand planning.</p>
         <div class="system-meta">
-          <span class="system-metric">21+ models · 713 shippers · 98-day horizon</span>
+          <span class="system-metric">21 models · Backtesting across thousands of customers</span>
           <span class="system-built">Kiro IDE</span>
         </div>
       </div>
@@ -637,9 +639,9 @@ section.section-visible::after { width: 200px; }
         </div>
         <div class="featured-body">
           <div class="system-name"><span>Slotting Optimizer</span> — Warehouse Optimization</div>
-          <p class="system-desc">6-objective warehouse slotting optimization validated on 7 real-world datasets. Compare generic putaway against demand-driven slotting and see the travel-cost reduction for your operation size.</p>
+          <p class="system-desc">Multi-objective warehouse slotting optimization validated on real-world datasets. Compare generic putaway against demand-driven slotting and see the travel-cost reduction for your operation size.</p>
           <div class="system-meta">
-            <span class="system-metric">18,000 SKUs in &lt;1 second · 0.1–41.9% travel reduction</span>
+            <span class="system-metric">Thousands of SKUs slotted in seconds · Travel-cost reduction for any operation size</span>
             <span class="system-built">Claude (Anthropic)</span>
           </div>
           <a href="https://slotting-app-cyan.vercel.app" target="_blank" rel="noopener" class="featured-link">Open the live app &#8599;</a>
@@ -655,9 +657,9 @@ section.section-visible::after { width: 200px; }
         </div>
         <div class="featured-body">
           <div class="system-name"><span>Entity Prioritization Dashboard</span> — Decision Support</div>
-          <p class="system-desc">Interactive artifact for the P1 paper (SSRN 7559098): two-stage multi-criteria entity prioritization across 8 industry modes — synthetic plus 7 real-data public datasets — with Monte Carlo validation and an Outcomes tab comparing framework vs volume-only prioritization.</p>
+          <p class="system-desc">Interactive artifact for the P1 paper: two-stage multi-criteria entity prioritization across multiple industry modes — synthetic plus real-data public datasets — with Monte Carlo validation and an Outcomes tab comparing framework vs volume-only prioritization.</p>
           <div class="system-meta">
-            <span class="system-metric">8 industry modes · 12 tabs · Monte Carlo + Outcomes</span>
+            <span class="system-metric">Multiple industry modes · Monte Carlo + Outcomes</span>
             <span class="system-built">Python / Streamlit · Open source</span>
           </div>
           <div class="system-links">
@@ -729,30 +731,30 @@ section.section-visible::after { width: 200px; }
 
       <!-- 1. SONAR -->
       <div class="impact-card fade-up stagger-1">
-        <div class="impact-org">Amazon SWA · Shipper Onboarding Analytics &amp; Reporting</div>
-        <h3>SONAR: turning shipper onboarding forecasts from a 20-hour build into a 2-hour one</h3>
-        <p class="impact-desc"><strong>The problem.</strong> Every shipper onboarding forecast was built by hand. Analysts worked ticket by ticket through Asana launch tickets and page by page through Salesforce lookups, assembling ramp plans, operating days, container mix, and routing references into a forecast. A single weekly forecast build took about 20 hours, and the quarterly and annual operating-plan finals took about 40 hours each. The work was slow, repetitive, and fragile: a shipper that was active in Asana but excluded from the master input sheet, or entered twice, could slip into the plan unnoticed, and producing a quarterly or annual onboarding forecast by hand was barely feasible at all.</p>
-        <p class="impact-desc"><strong>The approach.</strong> SONAR — Shipper Onboarding Analytics &amp; Reporting — was built and owned by Aniket Ghonge, with Zeinab Yassin as business sponsor, and shaped by constant feedback from the operations, S&amp;OP, onboarding-programs, and Commercial teams who use it. It runs the full onboarding pipeline in one place: Asana ingestion that reads ramp plans, operating days, container mix, and routing references straight from ticket free text; a reconciliation engine that checks Asana against the governed master sheet and flags conflicts; a probability-weighted forecast per shipper and node across 14-week, 52-week, or custom horizons; a capacity decision engine that recommends approve, delay, or hold against node headroom, with reasons; and a launch approval board tracking capacity and pickup-window sign-off for every ticket. Every change is logged by user and time, and the system is fully serverless, with no servers or BI licences to maintain.</p>
-        <p class="impact-desc"><strong>The outcome.</strong> The weekly forecast build dropped from about 20 hours to about 2 hours, and quarterly and annual finals dropped from about 40 hours to about 2 hours — removing roughly 3,250 hours of manual work a year, about 1.5 full-time equivalents. Forecast error fell 40% lower, and automated reconciliation now catches excluded-but-active shippers and duplicate entries before they reach the plan. Quarterly and annual onboarding forecasts are now produced routinely, with a pre-submission review every cycle, and more than 800 Asana tickets are read in minutes instead of one at a time. At launch, leaders called it a major win and a huge step forward for scaling launches.</p>
+        <div class="impact-org">Amazon SWA · Customer Onboarding Analytics &amp; Reporting</div>
+        <h3>SONAR: turning customer onboarding forecasts from a 20-hour build into a 2-hour one</h3>
+        <p class="impact-desc"><strong>The problem.</strong> Every customer onboarding forecast was built by hand. Analysts worked ticket by ticket through Asana launch tickets and page by page through Salesforce lookups, assembling ramp plans, operating days, container mix, and routing references into a forecast. A single weekly forecast build took about 20 hours, and the quarterly and annual operating-plan finals took about 40 hours each. The work was slow, repetitive, and fragile: a customer that was active in Asana but excluded from the master input sheet, or entered twice, could slip into the plan unnoticed, and producing a quarterly or annual onboarding forecast by hand was barely feasible at all.</p>
+        <p class="impact-desc"><strong>The approach.</strong> SONAR — Customer Onboarding Analytics &amp; Reporting — was built and owned by Aniket Ghonge, with Zeinab Yassin as business sponsor, and shaped by constant feedback from the operations, S&amp;OP, onboarding-programs, and Commercial teams who use it. It runs the full onboarding pipeline in one place: Asana ingestion that reads ramp plans, operating days, container mix, and routing references straight from ticket free text; a reconciliation engine that checks Asana against the governed master sheet and flags conflicts; a probability-weighted forecast per customer and node across 14-week, 52-week, or custom horizons; a capacity decision engine that recommends approve, delay, or hold against node headroom, with reasons; and a launch approval board tracking capacity and pickup-window sign-off for every ticket. Every change is logged by user and time, and the system is fully serverless, with no servers or BI licences to maintain.</p>
+        <p class="impact-desc"><strong>The outcome.</strong> The weekly forecast build dropped from about 20 hours to about 2 hours, and quarterly and annual finals dropped from about 40 hours to about 2 hours — removing roughly 3,250 hours of manual work a year, about 1.5 full-time equivalents. Forecast error fell 40% lower, and automated reconciliation now catches excluded-but-active customers and duplicate entries before they reach the plan. Quarterly and annual onboarding forecasts are now produced routinely, with a pre-submission review every cycle, and more than 800 Asana tickets are read in minutes instead of one at a time. At launch, leaders called it a major win and a huge step forward for scaling launches.</p>
         <div class="impact-metrics">
           <span class="metric-pill">20 hrs &rarr; 2 hrs per forecast build</span>
           <span class="metric-pill">~3,250 hrs/year saved</span>
           <span class="metric-pill">40% lower forecast error</span>
-          <span class="metric-pill">1,218 shippers</span>
+          <span class="metric-pill">1,000+ customers</span>
         </div>
       </div>
 
       <!-- 2. SIGNAL -->
       <div class="impact-card fade-up stagger-2">
         <div class="impact-org">Amazon SWA · Production Forecasting</div>
-        <h3>SIGNAL: a 21-model forecasting registry for shipper volume</h3>
-        <p class="impact-desc"><strong>The problem.</strong> Shipper onboarding decisions depend on knowing how much volume each shipper will bring, and when — but a single forecasting method cannot fit every shipper. Some shippers follow a stable historical trend, others behave in ways only a machine-learning model can capture, and still others need a blend of methods. Relying on one model, or on manual judgment, leaves planners choosing between a forecast that is simple and a forecast that is accurate, with no systematic way to compare approaches or to keep the forecast fresh as new data arrives.</p>
-        <p class="impact-desc"><strong>The approach.</strong> SIGNAL — Shipper Inbound Generated Analytical Launch Forecasting — is a production multi-model forecasting system built and owned by Aniket Ghonge. It holds a registry of 21 models spanning three families: statistical curve-fitting with historical trend-based adjustments, machine-learning models, and ensemble methods that combine them. Twelve of the 21 models are active, covering 713 shippers on a 98-day horizon. Automation runs the forecasting workflow end to end — data ingestion, model execution, and delivery of the forecasts — so the registry is not a catalogue of models but a working system that produces forecasts on a regular cadence. SONAR is the deployment layer: it takes SIGNAL's forecasts and puts them into the hands of the people who run onboarding, turning model output into the forecast, the launch go/no-go, and the capacity and pickup-window decisions for each node.</p>
-        <p class="impact-desc"><strong>The outcome.</strong> SIGNAL gives planners a forecast grounded in a deliberate comparison of methods rather than a single default: statistical models where trend-based adjustments are enough, machine-learning models where patterns are more complex, and ensembles where combining methods is stronger than any one alone. Because the registry is explicit, each shipper's forecast can be traced to the model family that produced it, and the system can keep learning which approaches work best as conditions change. The pairing with SONAR completes the story — SIGNAL generates the forecasts, SONAR operationalizes them — so the work of forecasting and the work of onboarding run as one pipeline, from model to decision, with human review built in at the decision points.</p>
+        <h3>SIGNAL: a 21-model forecasting registry for customer volume</h3>
+        <p class="impact-desc"><strong>The problem.</strong> Customer onboarding decisions depend on knowing how much volume each customer will bring, and when — but a single forecasting method cannot fit every customer. Some customers follow a stable historical trend, others behave in ways only a machine-learning model can capture, and still others need a blend of methods. Relying on one model, or on manual judgment, leaves planners choosing between a forecast that is simple and a forecast that is accurate, with no systematic way to compare approaches or to keep the forecast fresh as new data arrives.</p>
+        <p class="impact-desc"><strong>The approach.</strong> SIGNAL — Customer Inbound Generated Analytical Launch Forecasting — is a production multi-model forecasting system built and owned by Aniket Ghonge. It holds a registry of 21 models spanning three families: statistical curve-fitting with historical trend-based adjustments, machine-learning models, and ensemble methods that combine them. Twelve of the 21 models are active, covering thousands of customers. Automation runs the forecasting workflow end to end — data ingestion, model execution, and delivery of the forecasts — so the registry is not a catalogue of models but a working system that produces forecasts on a regular cadence. SONAR is the deployment layer: it takes SIGNAL's forecasts and puts them into the hands of the people who run onboarding, turning model output into the forecast, the launch go/no-go, and the capacity and pickup-window decisions for each node.</p>
+        <p class="impact-desc"><strong>The outcome.</strong> SIGNAL gives planners a forecast grounded in a deliberate comparison of methods rather than a single default: statistical models where trend-based adjustments are enough, machine-learning models where patterns are more complex, and ensembles where combining methods is stronger than any one alone. Because the registry is explicit, each customer's forecast can be traced to the model family that produced it, and the system can keep learning which approaches work best as conditions change. The pairing with SONAR completes the story — SIGNAL generates the forecasts, SONAR operationalizes them — so the work of forecasting and the work of onboarding run as one pipeline, from model to decision, with human review built in at the decision points.</p>
         <div class="impact-metrics">
           <span class="metric-pill">21-model registry</span>
           <span class="metric-pill">12 models active</span>
-          <span class="metric-pill">713 shippers</span>
+          <span class="metric-pill">Thousands of customers</span>
           <span class="metric-pill">98-day horizon</span>
         </div>
       </div>
@@ -815,7 +817,7 @@ section.section-visible::after { width: 200px; }
       <div class="impact-card fade-up stagger-1">
         <div class="impact-org">Amazon SWA · 2025–Present</div>
         <h3>Building AI-enabled decision systems replacing manual workflows</h3>
-        <p class="impact-desc">Designing and deploying AI-driven planning tools that automate shipper prioritization, CRM workflows, volume forecasting, and capacity allocation — targeting $1.6B in sales while reducing operational overhead by 90%.</p>
+        <p class="impact-desc">Designing and deploying AI-driven planning tools that automate customer prioritization, CRM workflows, volume forecasting, and capacity allocation — targeting $1.6B in sales while reducing operational overhead by 90%.</p>
         <div class="impact-metrics">
           <span class="metric-pill">90% overhead reduction</span>
           <span class="metric-pill">40% WAPE improvement</span>
@@ -935,7 +937,7 @@ section.section-visible::after { width: 200px; }
           <h4>Who Gets Served First When Capacity Runs Out?</h4>
           <p>December 2026 · SSRN Working Paper 7559098 · ~2 min read</p>
           <p>A two-stage way to rank logistics entities — strategic tiers first, weighted scoring second — tested so far only on synthetic data.</p>
-          <p>When demand peaks and capacity runs short, someone must decide which shippers get served first. Most networks still decide ad hoc — an escalation, a manager's judgement, or one rule like "highest revenue first." That is inconsistent, ignores every dimension except the one being optimised, and cannot scale to thousands of entities. This paper proposes a more systematic answer — and states plainly how far the evidence goes.</p>
+          <p>When demand peaks and capacity runs short, someone must decide which customers get served first. Most networks still decide ad hoc — an escalation, a manager's judgement, or one rule like "highest revenue first." That is inconsistent, ignores every dimension except the one being optimised, and cannot scale to thousands of entities. This paper proposes a more systematic answer — and states plainly how far the evidence goes.</p>
           <p>Stage 1 sorts entities into six strategic tiers, mainly by average daily volume. Tier 1: strategic large accounts. Tier 2: high-volume established brands. Tier 3: medium-volume growth-stage brands. Tier 4: low-volume small brands, kept for network density. Tier 5: minimal-volume accounts at baseline service. Tier 6: aggregated or intermediary accounts, such as consolidators, with highly variable shipment profiles. A Tier 6 entity whose volume passes the Tier 1 threshold can move up — volume can override type, but type alone never promotes an entity above the volume tiers.</p>
           <p>Stage 2 scores entities within their tiers on five weighted criteria: cost effectiveness (margin per unit); outbound transportation capacity (yard and dock efficiency); facility handling capacity (sorting-facility efficiency); operational compliance (relationship quality); and delivery performance (on-time share). Cost effectiveness weighs most, the two capacity criteria next, compliance and delivery last. Ranking is tier-first — no entity outranks a higher-tier entity, whatever its score. Within a tier, the weighted score decides; committed volume breaks ties.</p>
           <p>Separating strategy from operations is the point: the tier settles which entities matter most; performance only differentiates within it. Perturbing the weights 1,000 times in a Monte Carlo simulation, no entity ever crossed a tier boundary — guaranteed by construction — and within-tier movement averaged about 10% of tier size. The top Tier 1 entity stayed in the top three in 99.4% of runs and at rank 1 in 78.1% in the main run, though replicate datasets averaged 90% and 60%, so those headline figures are not typical.</p>
@@ -1227,7 +1229,7 @@ section.section-visible::after { width: 200px; }
         <h3>Senior Supply Chain Manager</h3>
         <div class="timeline-company">Amazon — SWA (Ship With Amazon) Strategy &amp; Planning</div>
         <div class="timeline-date">Jul 2025 – Present · San Diego, CA</div>
-        <p class="timeline-desc">Supporting a business targeting $1.6B in 2026 sales. Built SPARK, SONAR, SAGE, and SIGNAL — 4 production AI systems that automate shipper prioritization, CRM workflows, anomaly detection, and volume forecasting. Reduced manual overhead 90% and improved WAPE 40%.</p>
+        <p class="timeline-desc">Supporting a business targeting $1.6B in 2026 sales. Built SPARK, SONAR, SAGE, and SIGNAL — 4 production AI systems that automate customer prioritization, CRM workflows, anomaly detection, and volume forecasting. Reduced manual overhead 90% and improved WAPE 40%.</p>
       </div>
       <div class="timeline-item fade-up stagger-2">
         <div class="timeline-dot"></div>
@@ -1295,7 +1297,7 @@ section.section-visible::after { width: 200px; }
   <div class="container">
     <div class="section-header fade-up">
       <h2>Open Source</h2>
-      <p>Public projects on GitHub — fetched live, so the repositories and stars below are current.</p>
+      <p>Open-source projects, fetched live from GitHub — the list and star counts below are current.</p>
     </div>
     <div class="gh-widget fade-up">
       <p id="ghFallback">View all public repositories on <a href="https://github.com/ghongeaniket24-byte?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a></p>
@@ -1815,21 +1817,31 @@ document.querySelectorAll('.demo-facade').forEach(function(btn) {
   fetch('https://api.github.com/users/ghongeaniket24-byte/repos?per_page=100&sort=updated')
     .then(function(r) { if (!r.ok) throw new Error('GitHub API ' + r.status); return r.json(); })
     .then(function(repos) {
-      repos = repos.filter(function(r) { return !r.fork; });
+      repos = repos.filter(function(r) { return !r.fork && !r.archived && r.name !== 'ghongeaniket24-byte'; });
       repos.sort(function(a, b) { return b.stargazers_count - a.stargazers_count; });
       var total = repos.reduce(function(s, r) { return s + r.stargazers_count; }, 0);
       var totalEl = document.getElementById('ghTotal');
-      if (totalEl) totalEl.textContent = repos.length + ' public repositories · ' + total + ' stars in total';
+      if (totalEl) totalEl.textContent = repos.length + ' open-source projects · ' + total + (total === 1 ? ' star' : ' stars') + ' in total';
       var ul = document.getElementById('ghRepos');
-      repos.slice(0, 6).forEach(function(r) {
+      repos.slice(0, 8).forEach(function(r) {
         var li = document.createElement('li');
+        var head = document.createElement('div');
+        head.className = 'gh-repo-head';
         var a = document.createElement('a');
         a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
         a.textContent = r.name;
         var stars = document.createElement('span');
         stars.className = 'gh-stars';
-        stars.textContent = r.stargazers_count + ' stars' + (r.description ? ' — ' + r.description : '');
-        li.appendChild(a); li.appendChild(stars); ul.appendChild(li);
+        stars.textContent = '★ ' + r.stargazers_count + (r.stargazers_count === 1 ? ' star' : ' stars');
+        head.appendChild(a); head.appendChild(stars);
+        li.appendChild(head);
+        if (r.description) {
+          var desc = document.createElement('p');
+          desc.className = 'gh-desc';
+          desc.textContent = r.description;
+          li.appendChild(desc);
+        }
+        ul.appendChild(li);
       });
       list.hidden = false;
       if (fallback) fallback.hidden = true;

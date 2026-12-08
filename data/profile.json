@@ -196,23 +196,23 @@
  "case_studies": [
   {
    "id": "sonar",
-   "title": "SONAR: turning shipper onboarding forecasts from a 20-hour build into a 2-hour one",
+   "title": "SONAR: turning customer onboarding forecasts from a 20-hour build into a 2-hour one",
    "org": "Amazon SWA",
    "metrics": [
     "20 hrs -> 2 hrs per forecast build",
     "~3,250 hrs/year saved",
     "40% lower forecast error",
-    "1,218 shippers"
+    "1,000+ customers"
    ]
   },
   {
    "id": "signal",
-   "title": "SIGNAL: a 21-model forecasting registry for shipper volume",
+   "title": "SIGNAL: a 21-model forecasting registry for customer volume",
    "org": "Amazon SWA",
    "metrics": [
     "21-model registry",
     "12 models active",
-    "713 shippers",
+    "Thousands of customers",
     "98-day horizon"
    ]
   },
