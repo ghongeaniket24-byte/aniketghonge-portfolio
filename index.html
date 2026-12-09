@@ -271,6 +271,7 @@ section { padding: 100px 0; }
 .judging-card h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
 .judging-card p { font-size: 0.75rem; color: var(--muted); }
 .judging-total { text-align: center; margin-top: 24px; font-size: 0.95rem; font-weight: 700; color: var(--accent); }
+.judging-note { text-align: center; margin: 24px auto 0; font-size: 0.85rem; color: var(--muted); max-width: 640px; line-height: 1.5; }
 
 /* ===== LEADERSHIP ===== */
 .leadership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 800px; margin: 0 auto; }
@@ -772,6 +773,7 @@ section.section-visible::after { width: 200px; }
           <span class="metric-pill">Realistic simulation — not real company data</span>
         </div>
         <a href="https://slotting-app-cyan.vercel.app" target="_blank" rel="noopener" class="featured-link">Open the live app &#8599;</a>
+        <a href="#ai-systems" class="featured-link">Try it in-page in AI Systems ↑</a>
       </div>
 
     </div>
@@ -865,6 +867,7 @@ section.section-visible::after { width: 200px; }
           <p>SSRN Working Paper · Posted Oct 6, 2026</p>
           <button class="cite-btn" onclick="copyBibtex(this, 'ghonge2026mcdm')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Cite</button>
           <a class="cite-btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7559098" target="_blank" rel="noopener">SSRN ↗</a>
+          <a class="cite-btn" href="#note-p1-entity-prioritization">Research Note ↓</a>
         </div>
         <span class="pub-status">SSRN Working Paper</span>
       </div>
@@ -932,9 +935,9 @@ section.section-visible::after { width: 200px; }
       <p>Plain-language notes on current research — methods, findings, and limits, stated honestly.</p>
     </div>
     <div class="publications-grid">
-      <div class="pub-card fade-up stagger-1">
+      <div class="pub-card fade-up stagger-1" id="note-p1-entity-prioritization">
         <div>
-          <h4>Who Gets Served First When Capacity Runs Out?</h4>
+          <h4>A Two-stage Multi-criteria Decision Framework for Entity Prioritization in Capacity-constrained Networks</h4>
           <p>December 2026 · SSRN Working Paper 7559098 · ~2 min read</p>
           <p>A two-stage way to rank logistics entities — strategic tiers first, weighted scoring second — tested so far only on synthetic data.</p>
           <p>When demand peaks and capacity runs short, someone must decide which customers get served first. Most networks still decide ad hoc — an escalation, a manager's judgement, or one rule like "highest revenue first." That is inconsistent, ignores every dimension except the one being optimised, and cannot scale to thousands of entities. This paper proposes a more systematic answer — and states plainly how far the evidence goes.</p>
@@ -982,9 +985,8 @@ section.section-visible::after { width: 200px; }
       <div class="speaking-card fade-up stagger-1">
         <div>
           <h4>6th Last Mile Delivery Conference</h4>
-          <p>Oct 22–23, 2026 · Las Vegas — Invited Keynote Speaker (UNSOLICITED)</p>
+          <p>Oct 22–23, 2026 · Las Vegas — Speaker listing; keynote status unconfirmed with the organizer</p>
         </div>
-        <span class="speaking-badge badge-keynote">Keynote</span>
       </div>
       <div class="speaking-card fade-up stagger-2">
         <div>
@@ -1026,9 +1028,9 @@ section.section-visible::after { width: 200px; }
     <h3 class="sub-header fade-up">Judging &amp; Peer Review</h3>
     <div class="judging-grid">
       <div class="judging-card fade-up stagger-1">
-        <div class="judging-count">—</div>
+        <div class="judging-count">None yet</div>
         <h4>MassChallenge</h4>
-        <p>Startup Judge (AI/ML &amp; E-Commerce)</p>
+        <p>Startup Judge (AI/ML &amp; E-Commerce) · No reviews assigned yet</p>
       </div>
       <div class="judging-card fade-up stagger-2">
         <div class="judging-count">68+</div>
@@ -1036,7 +1038,7 @@ section.section-visible::after { width: 200px; }
         <p>Nominations evaluated</p>
       </div>
       <div class="judging-card fade-up stagger-3">
-        <div class="judging-count">20+</div>
+        <div class="judging-count">20</div>
         <h4>Global Recognition Awards</h4>
         <p>Technology &amp; Software Engineering</p>
       </div>
@@ -1046,7 +1048,7 @@ section.section-visible::after { width: 200px; }
         <p>SAC Awards (10) + conference paper reviews (8)</p>
       </div>
     </div>
-    <p class="judging-total fade-up">100+ reviews completed</p>
+    <p class="judging-note fade-up">Per-program counts above are the verified figures — no combined total is claimed. Totals differ across sources (résumé 94 · press bio 98+) and are being reconciled.</p>
   </div>
 </section>
 
@@ -1122,11 +1124,6 @@ section.section-visible::after { width: 200px; }
         <h4>AI Solution Provider Implementation &amp; Training Judge</h4>
         <span class="media-role">Featured Judge</span>
       </a>
-      <a href="https://lmdconference.com/speaker/ghonge-aniket-lawankush" target="_blank" rel="noopener" class="media-card fade-up stagger-9">
-        <div class="media-source">Last Mile Delivery Conference</div>
-        <h4>Featured Speaker — 6th Annual Conference 2026</h4>
-        <span class="media-role">Keynote Speaker</span>
-      </a>
     </div>
   </div>
 </section>
@@ -1158,6 +1155,14 @@ section.section-visible::after { width: 200px; }
       <div class="leadership-card fade-up stagger-5">
         <h4>INFORMS Member</h4>
         <p>Presenter at 2026 Annual Meeting</p>
+      </div>
+      <div class="leadership-card fade-up stagger-6">
+        <h4>Startup World Cup Mentor</h4>
+        <p>Pegasus Ventures · Accepted Dec 1, 2026<br>Orientation Dec 14, 2026</p>
+      </div>
+      <div class="leadership-card fade-up stagger-7">
+        <h4>IEEE San Diego Section Chair — Nominee</h4>
+        <p>Self-nomination sent Dec 3, 2026<br>Voting Dec 5–30, 2026 · Results Dec 31 — nomination only, not a win</p>
       </div>
     </div>
   </div>
@@ -1282,7 +1287,7 @@ section.section-visible::after { width: 200px; }
         <ul>
           <li>PMP — Project Management Professional (PMI)</li>
           <li>LSSBB — Lean Six Sigma Black Belt (ASQ/MSI)</li>
-          <li>CSSGB — Certified Six Sigma Green Belt (IISE)</li>
+          <li>CSSGB — Certified Six Sigma Green Belt (IISE) — expired Nov 30, 2021</li>
           <li>AWS AI Practitioner</li>
           <li>AWS AI Fundamentals (MLU)</li>
           <li>cGMP — Current Good Manufacturing Practices</li>

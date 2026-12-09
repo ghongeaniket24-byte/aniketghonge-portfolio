@@ -1,5 +1,5 @@
 {
- "_comment": "Single source of truth for aniketghonge.com. When the resume or EB-1A record changes, update this file AND index.html in the same turn, then push — Vercel redeploys automatically. Last updated: 2026-11-26.",
+ "_comment": "Single source of truth for aniketghonge.com. When the resume or EB-1A record changes, update this file AND index.html in the same turn, then push — Vercel redeploys automatically. Last updated: 2026-12-09.",
  "awards": [
   {
    "detail": "68 reviews judged",
@@ -29,13 +29,15 @@
  "judging": {
   "masschallenge": "Startup Judge (AI/ML & E-Commerce) — no reviews/assignments yet",
   "stevie": "68 reviews (Stevie International Business Awards; certificate confirms 50+)",
-  "total": "100+ reviews",
+  "total": "No combined total claimed — sources differ (resume 94, press bio 98+) and are being reconciled",
   "ieee": "18 reviews — SAC Awards 10 (certificate secured Dec 1, 2026) + conference paper reviews 8 (IILM 2026 x4, NEXOTECH 2026 x3, AIEI 2027 x1). IILM 2026 verified as an IEEE Cluster 2026 workshop Nov 26, 2026 (IEEE CPS copyright, IEEE format, clustercomp.org registration). Springer AI and Ethics x1 is Springer, not IEEE."
  },
- "last_updated": "2026-12-07",
+ "last_updated": "2026-12-09",
  "leadership": {
   "aceai_aaia": "Board Liaison ACEAI / AAIA — unanimous board approval (verified: appointment email Jul 6, 2026, Drive C2.3.1–C2.3.5; do not change without new evidence)",
-  "pmi": "Director of Mentorship Programs, PMI Orange County (confirmed on PMI org chart)"
+  "pmi": "Director of Mentorship Programs, PMI Orange County (confirmed on PMI org chart)",
+  "startup_world_cup": "Mentor, Startup World Cup Mentor Program (Pegasus Ventures) — accepted Dec 1, 2026; orientation Dec 14, 2026",
+  "ieee_section_chair": "Nominee, IEEE San Diego Section Chair — self-nomination sent Dec 3, 2026; voting Dec 5–30, 2026; results Dec 31. NOMINATION ONLY, not a win"
  },
  "papers": [
   {
@@ -170,7 +172,7 @@
    "event": "DELIVER America 2026"
   },
   {
-   "detail": "Oct 22–23, 2026 · Las Vegas — Invited Keynote Speaker (outcome unconfirmed)",
+   "detail": "Oct 22–23, 2026 · Las Vegas — Speaker listing; keynote status unconfirmed with organizer",
    "event": "6th Last Mile Delivery Conference"
   },
   {
@@ -231,7 +233,7 @@
  "research_notes": [
   {
    "id": "p1-entity-prioritization",
-   "title": "Who Gets Served First When Capacity Runs Out?",
+   "title": "A Two-stage Multi-criteria Decision Framework for Entity Prioritization in Capacity-constrained Networks",
    "date": "December 2026",
    "paper": "SSRN Working Paper 7559098",
    "paper_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7559098",
